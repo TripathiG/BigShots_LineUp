@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -159,9 +160,12 @@ export default function Home() {
       </div>
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
-          <h1 className="font-headline text-5xl font-bold text-primary-foreground">
-            BigShots<span className="text-primary">11</span>
-          </h1>
+           <div className="flex justify-center items-center gap-4">
+            <Image src="https://placehold.co/64x64.png" alt="BigShots11 Logo" width={64} height={64} data-ai-hint="cricket bat ball" />
+            <h1 className="font-headline text-5xl font-bold text-primary-foreground">
+              BigShots<span className="text-primary">11</span>
+            </h1>
+          </div>
           <p className="text-muted-foreground mt-2 text-lg">
             Weekly Match Sign-up & Details
           </p>
