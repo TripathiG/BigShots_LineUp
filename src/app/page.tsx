@@ -55,7 +55,7 @@ export default function Home() {
   const [adminPassword, setAdminPassword] = useState('');
   const [matchDetails, setMatchDetails] = useState({
     time: 'Sunday, 6:00 AM',
-    fees: '10 per player',
+    fees: 10,
     ground: 'Noida',
     groundLink: 'https://maps.app.goo.gl/example',
   });
@@ -211,7 +211,7 @@ export default function Home() {
                       <IndianRupee className="w-6 h-6 text-accent" />
                       <div>
                         <p className="font-bold">Fees</p>
-                        <p className="text-muted-foreground">{matchDetails.fees}</p>
+                        <p className="text-muted-foreground">{matchDetails.fees} per player</p>
                       </div>
                     </li>
                   </ul>
@@ -247,12 +247,16 @@ export default function Home() {
                     </div>
                     <div className="grid gap-2">
                       <Label htmlFor="matchFees">Fees</Label>
-                      <Input
-                        id="matchFees"
-                        type="text"
-                        value={matchDetails.fees}
-                        onChange={(e) => setMatchDetails({ ...matchDetails, fees: e.target.value })}
-                      />
+                      <div className="flex items-center gap-2">
+                        <Input
+                          id="matchFees"
+                          type="number"
+                          value={matchDetails.fees}
+                          onChange={(e) => setMatchDetails({ ...matchDetails, fees: parseInt(e.target.value) || 0 })}
+                          className="w-24"
+                        />
+                        <span className="text-muted-foreground">per player</span>
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <Button onClick={handleSaveMatchDetails} className="w-full">Save Match Details</Button>
@@ -439,5 +443,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
