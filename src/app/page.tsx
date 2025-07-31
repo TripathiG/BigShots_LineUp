@@ -19,7 +19,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon } from 'lucide-react';
+import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star } from 'lucide-react';
 
 type Player = {
   id: number;
@@ -59,6 +59,7 @@ export default function Home() {
     fees: 10,
     ground: 'Noida',
     groundLink: 'https://maps.app.goo.gl/example',
+    captain: 'TBD',
   });
   const [newAdminPassword, setNewAdminPassword] = useState('');
   const [confirmNewAdminPassword, setConfirmNewAdminPassword] = useState('');
@@ -161,7 +162,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="https://placehold.co/64x64.png" alt="BigShots11 Logo" width={64} height={64} data-ai-hint="cricket bat ball" />
+            <Image src="/team_logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
             <h1 className="font-headline text-5xl font-bold text-primary-foreground">
               BigShots<span className="text-primary">11</span>
             </h1>
@@ -218,6 +219,13 @@ export default function Home() {
                         <p className="text-muted-foreground">{matchDetails.fees} per player</p>
                       </div>
                     </li>
+                     <li className="flex items-center gap-3">
+                      <Star className="w-6 h-6 text-accent" />
+                      <div>
+                        <p className="font-bold">Captain</p>
+                        <p className="text-muted-foreground">{matchDetails.captain}</p>
+                      </div>
+                    </li>
                   </ul>
                 ) : (
                   <div className="space-y-4">
@@ -261,6 +269,15 @@ export default function Home() {
                         />
                         <span className="text-muted-foreground">per player</span>
                       </div>
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="matchCaptain">Captain</Label>
+                      <Input
+                        id="matchCaptain"
+                        type="text"
+                        value={matchDetails.captain}
+                        onChange={(e) => setMatchDetails({ ...matchDetails, captain: e.target.value })}
+                      />
                     </div>
                     <div className="flex gap-2">
                       <Button onClick={handleSaveMatchDetails} className="w-full">Save Match Details</Button>
