@@ -19,7 +19,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star } from 'lucide-react';
+import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star, RefreshCw } from 'lucide-react';
 
 type Player = {
   id: number;
@@ -27,10 +27,11 @@ type Player = {
 };
 
 type HistoryEntry = {
-  type: 'add' | 'remove';
-  playerName: string;
+  type: 'add' | 'remove' | 'reset';
+  playerName?: string;
   timestamp: number;
   reason?: string;
+  message?: string;
 };
 
 const initialPlayers: Player[] = [
@@ -50,6 +51,7 @@ export default function Home() {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [activeTab, setActiveTab] = useState<'roster' | 'history'>('roster');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
 
   // Admin state
   const [isAdmin, setIsAdmin] = useState(false);
@@ -82,6 +84,12 @@ export default function Home() {
       setPlayerToRemove(null);
       setRemovalReason('');
     }
+  };
+
+  const handleResetRoster = () => {
+    setPlayers([]);
+    setHistory([...history, { type: 'reset', message: 'Roster cleared by admin.', timestamp: Date.now() }]);
+    setIsResetDialogOpen(false);
   };
 
   const formatTimestamp = (timestamp: number) => {
@@ -376,6 +384,16 @@ export default function Home() {
                     </form>
 
                     <Separator />
+                    
+                    {isAdmin && (
+                      <div className="flex justify-end">
+                        <Button variant="destructive" onClick={() => setIsResetDialogOpen(true)}>
+                          <RefreshCw className="mr-2 h-4 w-4" />
+                          Reset Roster
+                        </Button>
+                      </div>
+                    )}
+
 
                     {players.length > 0 ? (
                       <ul className="space-y-3">
@@ -411,13 +429,13 @@ export default function Home() {
                    <div className="overflow-y-auto max-h-[400px]">
                     {history.length > 0 ? (
                       <ul className="space-y-3">
-                        {history.map((entry, index) => (
+                        {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
                           <li key={index} className="bg-secondary p-3 rounded-lg shadow text-secondary-foreground text-sm">
                             <p>
                               <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
-                              {entry.type === 'add'
-                                ? ` ${entry.playerName} signed up.`
-                                : ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
+                              {entry.type === 'add' && ` ${entry.playerName} signed up.`}
+                              {entry.type === 'remove' && ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
+                              {entry.type === 'reset' && ` ${entry.message}`}
                             </p>
                           </li>
                         ))}
@@ -455,6 +473,23 @@ export default function Home() {
               <AlertDialogCancel onClick={() => setRemovalReason('')}>Cancel</AlertDialogCancel>
               <AlertDialogAction onClick={handleRemovePlayer} className="bg-destructive hover:bg-destructive/90">
                 Confirm Removal
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
+        <AlertDialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-headline">Are you sure you want to reset the roster?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will remove all players from the list. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleResetRoster} className="bg-destructive hover:bg-destructive/90">
+                Confirm Reset
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
