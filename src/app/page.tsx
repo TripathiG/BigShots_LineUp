@@ -124,7 +124,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
           <h1 className="font-headline text-5xl font-bold text-primary-foreground">
-            Cricket<span className="text-primary">Lineup</span>
+            BigShots<span className="text-primary">11</span>
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
             Weekly Match Sign-up & Details

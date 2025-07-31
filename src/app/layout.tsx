@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'CricketLineup',
+  title: 'BigShots11',
   description: 'Manage your weekly cricket match lineup.',
 };
 
