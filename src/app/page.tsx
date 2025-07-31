@@ -17,30 +17,55 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Clock, DollarSign, MapPin, UserPlus, UserX, Users } from 'lucide-react';
+import { Clock, DollarSign, MapPin, UserPlus, UserX, Users, History, Lock } from 'lucide-react';
 
 type Player = {
   id: number;
   name: string;
 };
 
+type HistoryEntry = {
+  type: 'add' | 'remove';
+  playerName: string;
+  timestamp: number;
+  reason?: string;
+};
+
 const initialPlayers: Player[] = [
-  { id: 1, name: "Rohit Sharma" },
-  { id: 2, name: "Virat Kohli" },
-  { id: 3, name: "Jasprit Bumrah" },
-  { id: 4, name: "Rishabh Pant" },
-  { id: 5, name: "Hardik Pandya" },
+  { id: 1, name: "Shivam Tripathi" },
+  { id: 2, name: "Shobhit Kaushik" },
+  { id: 3, name: "Archit Tyagi" },
+  { id: 4, name: "Aman Shrotriya" },
+  { id: 5, name: "Kuldeep Kumar" },
+  { id: 6, name: "Ajeet Kumar" },
 ];
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
   const [newPlayerName, setNewPlayerName] = useState('');
   const [playerToRemove, setPlayerToRemove] = useState<Player | null>(null);
+  const [removalReason, setRemovalReason] = useState('');
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [activeTab, setActiveTab] = useState<'roster' | 'history'>('roster');
+
+  // Admin state
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPassword, setAdminPassword] = useState('');
+  const [matchDetails, setMatchDetails] = useState({
+    time: 'Sunday, 6:00 AM',
+    fees: '10 per player',
+    ground: 'Noida',
+  });
+  const [newAdminPassword, setNewAdminPassword] = useState('');
+  const [confirmNewAdminPassword, setConfirmNewAdminPassword] = useState('');
+  const [passwordChangeMessage, setPasswordChangeMessage] = useState('');
 
   const handleSignUp = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (newPlayerName.trim()) {
-      setPlayers([...players, { id: Date.now(), name: newPlayerName.trim() }]);
+      const newPlayer = { id: Date.now(), name: newPlayerName.trim() };
+      setPlayers([...players, newPlayer]);
+      setHistory([...history, { type: 'add', playerName: newPlayer.name, timestamp: Date.now() }]);
       setNewPlayerName('');
     }
   };
@@ -48,8 +73,49 @@ export default function Home() {
   const handleRemovePlayer = () => {
     if (playerToRemove) {
       setPlayers(players.filter(p => p.id !== playerToRemove.id));
+      setHistory([...history, { type: 'remove', playerName: playerToRemove.name, timestamp: Date.now(), reason: removalReason }]);
       setPlayerToRemove(null);
+      setRemovalReason('');
     }
+  };
+
+  const formatTimestamp = (timestamp: number) => {
+    const date = new Date(timestamp);
+    return date.toLocaleString();
+  };
+
+  const handleAdminLogin = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    // Basic hardcoded password check (replace with a more secure method in production)
+    if (adminPassword === 'admin123') { // Replace 'admin123' with a strong default password
+      setIsAdmin(true);
+      setAdminPassword(''); // Clear password field
+    } else {
+      alert('Incorrect password');
+    }
+  };
+
+  const handlePasswordChange = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (newAdminPassword === confirmNewAdminPassword) {
+      // In a real application, you would securely store and update the password
+      alert('Password changed successfully (simulated)');
+      setNewAdminPassword('');
+      setConfirmNewAdminPassword('');
+      setPasswordChangeMessage('Password changed successfully!');
+    } else {
+      setPasswordChangeMessage('Passwords do not match.');
+    }
+  };
+
+  const handleSaveMatchDetails = () => {
+    // Match details are already updated via onChange handlers
+    alert('Match details saved!');
+  };
+
+  const handleSaveAndExitAdmin = () => {
+    // Match details are already updated via onChange handlers
+    setIsAdmin(false);
   };
 
   return (
@@ -77,99 +143,242 @@ export default function Home() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-4 text-lg">
-                  <li className="flex items-center gap-3">
-                    <Clock className="w-6 h-6 text-accent" />
-                    <div>
-                      <p className="font-bold">Time</p>
-                      <p className="text-muted-foreground">Saturday, 9:00 AM</p>
+                {!isAdmin ? (
+                  <ul className="space-y-4 text-lg">
+                    <li className="flex items-center gap-3">
+                      <Clock className="w-6 h-6 text-accent" />
+                      <div>
+                        <p className="font-bold">Time</p>
+                        <p className="text-muted-foreground">{matchDetails.time}</p>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <MapPin className="w-6 h-6 text-accent" />
+                      <div>
+                        <p className="font-bold">Ground</p>
+                        <p className="text-muted-foreground">{matchDetails.ground}</p>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <DollarSign className="w-6 h-6 text-accent" />
+                      <div>
+                        <p className="font-bold">Fees</p>
+                        <p className="text-muted-foreground">{matchDetails.fees}</p>
+                      </div>
+                    </li>
+                  </ul>
+                ) : (
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-bold">Edit Match Details</h3>
+                    <div className="grid gap-2">
+                      <Label htmlFor="matchTime">Time</Label>
+                      <Input
+                        id="matchTime"
+                        type="text"
+                        value={matchDetails.time}
+                        onChange={(e) => setMatchDetails({ ...matchDetails, time: e.target.value })}
+                      />
                     </div>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <MapPin className="w-6 h-6 text-accent" />
-                    <div>
-                      <p className="font-bold">Ground</p>
-                      <p className="text-muted-foreground">Central Park, Pitch 2</p>
+                    <div className="grid gap-2">
+                      <Label htmlFor="matchGround">Ground</Label>
+                      <Input
+                        id="matchGround"
+                        type="text"
+                        value={matchDetails.ground}
+                        onChange={(e) => setMatchDetails({ ...matchDetails, ground: e.target.value })}
+                      />
                     </div>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <DollarSign className="w-6 h-6 text-accent" />
-                     <div>
-                      <p className="font-bold">Fees</p>
-                      <p className="text-muted-foreground">$10 per player</p>
+                    <div className="grid gap-2">
+                      <Label htmlFor="matchFees">Fees</Label>
+                      <Input
+                        id="matchFees"
+                        type="text"
+                        value={matchDetails.fees}
+                        onChange={(e) => setMatchDetails({ ...matchDetails, fees: e.target.value })}
+                      />
                     </div>
-                  </li>
-                </ul>
+                    <div className="flex gap-2">
+                      <Button onClick={handleSaveMatchDetails} className="w-full">Save Match Details</Button>
+                      <Button onClick={handleSaveAndExitAdmin} className="w-full">Save & Exit Admin</Button>
+                    </div>
+                    <Separator />
+                    <h3 className="text-xl font-bold">Change Admin Password</h3>
+                    <form onSubmit={handlePasswordChange} className="grid gap-4">
+                      <div className="grid gap-2">
+                        <Label htmlFor="newPassword">New Password</Label>
+                        <Input
+                          id="newPassword"
+                          type="password"
+                          value={newAdminPassword}
+                          onChange={(e) => setNewAdminPassword(e.target.value)}
+                        />
+                      </div>
+                      <div className="grid gap-2">
+                        <Label htmlFor="confirmNewPassword">Confirm New Password</Label>
+                        <Input
+                          id="confirmNewPassword"
+                          type="password"
+                          value={confirmNewAdminPassword}
+                          onChange={(e) => setConfirmNewAdminPassword(e.target.value)}
+                        />
+                      </div>
+                      <Button type="submit">Change Password</Button>
+                      {passwordChangeMessage && <p className="text-sm text-green-500">{passwordChangeMessage}</p>}
+                    </form>
+                  </div>
+                )}
               </CardContent>
             </Card>
+            
+            {!isAdmin && (
+              <Card className="mt-8 shadow-lg">
+                <CardHeader>
+                  <CardTitle className="font-headline flex items-center gap-2 text-2xl">
+                    <Lock className="text-primary" />
+                    Admin Login
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleAdminLogin} className="grid gap-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="adminPassword">Password</Label>
+                      <Input
+                        id="adminPassword"
+                        type="password"
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                      />
+                    </div>
+                    <Button type="submit">Login</Button>
+                  </form>
+                </CardContent>
+              </Card>
+            )}
+
           </div>
 
           <div className="lg:col-span-2">
             <Card className="h-full shadow-lg">
               <CardHeader>
+                <div className="flex gap-4 mb-4">
+                  <Button
+                    variant="ghost"
+                    onClick={() => setActiveTab('roster')}
+                    className={`${activeTab === 'roster' ? 'border-b-2 border-primary' : ''}`}
+                  >
+                    <Users className="mr-2 h-5 w-5" />
+                    Player Roster
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => setActiveTab('history')}
+                    className={`${activeTab === 'history' ? 'border-b-2 border-primary' : ''}`}
+                  >
+                    <History className="mr-2 h-5 w-5" />
+                    History
+                  </Button>
+                </div>
                 <CardTitle className="font-headline flex items-center gap-2 text-2xl">
-                  <Users className="text-primary" />
-                  Player Roster
+                  {activeTab === 'roster' ? (
+                    <>
+                      <Users className="text-primary" />
+                      Player Roster
+                    </>
+                  ) : (
+                    <>
+                      <History className="text-primary" />
+                      History
+                    </>
+                  )}
                 </CardTitle>
-                <CardDescription>
-                  Sign up for the match below. {11 - players.length > 0 ? `${11-players.length} spots left!` : 'Team is full!'}
-                </CardDescription>
+                {
+                  activeTab === 'roster' && (
+                    <CardDescription>
+                      Sign up for the match below. {11 - players.length > 0 ? `${11-players.length} spots left!` : 'Team is full!'}
+                    </CardDescription>
+                  )
+                }
               </CardHeader>
               <CardContent className="flex flex-col gap-6">
-                <form onSubmit={handleSignUp} className="flex items-end gap-2">
-                  <div className="w-full">
-                    <Label htmlFor="playerName" className="sr-only">Player Name</Label>
-                    <Input
-                      id="playerName"
-                      type="text"
-                      placeholder="Enter your name to sign up"
-                      value={newPlayerName}
-                      onChange={(e) => setNewPlayerName(e.target.value)}
-                      className="text-base"
-                    />
-                  </div>
-                  <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                    <UserPlus className="mr-2 h-5 w-5" />
-                    Sign Up
-                  </Button>
-                </form>
+                {activeTab === 'roster' ? (
+                  <>
+                    <form onSubmit={handleSignUp} className="flex items-end gap-2">
+                      <div className="w-full">
+                        <Label htmlFor="playerName" className="sr-only">Player Name</Label>
+                        <Input
+                          id="playerName"
+                          type="text"
+                          placeholder="Enter your name to sign up"
+                          value={newPlayerName}
+                          onChange={(e) => setNewPlayerName(e.target.value)}
+                          className="text-base"
+                        />
+                      </div>
+                      <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                        <UserPlus className="mr-2 h-5 w-5" />
+                        Sign Up
+                      </Button>
+                    </form>
 
-                <Separator />
-                
-                {players.length > 0 ? (
-                  <ul className="space-y-3 h-96 overflow-y-auto pr-2">
-                    {players.map((player, index) => (
-                      <li
-                        key={player.id}
-                        className="flex items-center justify-between bg-secondary p-3 rounded-lg shadow"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="font-bold text-primary">{index + 1}.</span>
-                          <p className="text-lg font-medium text-secondary-foreground">{player.name}</p>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-muted-foreground hover:text-destructive"
-                          onClick={() => setPlayerToRemove(player)}
-                          aria-label={`Remove ${player.name}`}
-                        >
-                          <UserX className="h-5 w-5" />
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
+                    <Separator />
+
+                    {players.length > 0 ? (
+                      <ul className="space-y-3 pr-2">
+                        {players.map((player, index) => (
+                          <li
+                            key={player.id}
+                            className="flex items-center justify-between bg-secondary p-3 rounded-lg shadow"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="font-bold text-primary">{index + 1}.</span>
+                              <p className="text-lg font-medium text-secondary-foreground">{player.name}</p>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="text-muted-foreground hover:text-destructive"
+                              onClick={() => setPlayerToRemove(player)}
+                              aria-label={`Remove ${player.name}`}
+                            >
+                              <UserX className="h-5 w-5" />
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="text-center text-muted-foreground py-10">
+                        <p>No players have signed up yet.</p>
+                        <p>Be the first to join!</p>
+                      </div>
+                    )}
+                  </>
                 ) : (
-                  <div className="text-center text-muted-foreground py-10">
-                    <p>No players have signed up yet.</p>
-                    <p>Be the first to join!</p>
+                  <div className="h-96 overflow-y-auto pr-2">
+                    {history.length > 0 ? (
+                      <ul className="space-y-3">
+                        {history.map((entry, index) => (
+                          <li key={index} className="bg-secondary p-3 rounded-lg shadow text-secondary-foreground text-sm">
+                            <p>
+                              <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
+                              {entry.type === 'add'
+                                ? ` ${entry.playerName} signed up.`
+                                : ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="text-center text-muted-foreground py-10">
+                        <p>No history yet.</p>
+                      </div>
+                    )}
                   </div>
                 )}
               </CardContent>
             </Card>
           </div>
         </div>
-        
+
         <AlertDialog open={!!playerToRemove} onOpenChange={(open) => !open && setPlayerToRemove(null)}>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -180,10 +389,15 @@ export default function Home() {
             </AlertDialogHeader>
             <div className="grid w-full gap-1.5 py-2">
               <Label htmlFor="reason">Reason (Optional)</Label>
-              <Textarea placeholder="Let the captain know why you're backing out." id="reason" />
+              <Textarea
+                id="reason"
+                placeholder="Let the captain know why you're backing out."
+                value={removalReason}
+                onChange={(e) => setRemovalReason(e.target.value)}
+              />
             </div>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel onClick={() => setRemovalReason('')}>Cancel</AlertDialogCancel>
               <AlertDialogAction onClick={handleRemovePlayer} className="bg-destructive hover:bg-destructive/90">
                 Confirm Removal
               </AlertDialogAction>
