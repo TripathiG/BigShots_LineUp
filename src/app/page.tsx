@@ -17,7 +17,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Clock, DollarSign, MapPin, UserPlus, UserX, Users, History, Lock } from 'lucide-react';
+import { Clock, DollarSign, MapPin, UserPlus, UserX, Users, History, Lock, Link as LinkIcon } from 'lucide-react';
 
 type Player = {
   id: number;
@@ -55,6 +55,7 @@ export default function Home() {
     time: 'Sunday, 6:00 AM',
     fees: '10 per player',
     ground: 'Noida',
+    groundLink: 'https://maps.app.goo.gl/example',
   });
   const [newAdminPassword, setNewAdminPassword] = useState('');
   const [confirmNewAdminPassword, setConfirmNewAdminPassword] = useState('');
@@ -166,6 +167,22 @@ export default function Home() {
                         <p className="text-muted-foreground">{matchDetails.fees}</p>
                       </div>
                     </li>
+                    {matchDetails.groundLink && (
+                      <li className="flex items-start gap-3">
+                        <LinkIcon className="w-6 h-6 text-accent mt-1" />
+                        <div>
+                          <p className="font-bold">Location</p>
+                          <a
+                            href={matchDetails.groundLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline"
+                          >
+                            View on Google Maps
+                          </a>
+                        </div>
+                      </li>
+                    )}
                   </ul>
                 ) : (
                   <div className="space-y-4">
@@ -186,6 +203,15 @@ export default function Home() {
                         type="text"
                         value={matchDetails.ground}
                         onChange={(e) => setMatchDetails({ ...matchDetails, ground: e.target.value })}
+                      />
+                    </div>
+                     <div className="grid gap-2">
+                      <Label htmlFor="matchGroundLink">Ground Google Maps Link</Label>
+                      <Input
+                        id="matchGroundLink"
+                        type="text"
+                        value={matchDetails.groundLink}
+                        onChange={(e) => setMatchDetails({ ...matchDetails, groundLink: e.target.value })}
                       />
                     </div>
                     <div className="grid gap-2">
@@ -353,7 +379,7 @@ export default function Home() {
                     )}
                   </>
                 ) : (
-                  <div className="h-96 overflow-y-auto pr-2">
+                  <div className="overflow-y-auto pr-2">
                     {history.length > 0 ? (
                       <ul className="space-y-3">
                         {history.map((entry, index) => (
