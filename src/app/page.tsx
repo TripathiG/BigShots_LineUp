@@ -17,7 +17,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Link as LinkIcon } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon } from 'lucide-react';
 
 type Player = {
   id: number;
@@ -47,6 +48,7 @@ export default function Home() {
   const [removalReason, setRemovalReason] = useState('');
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [activeTab, setActiveTab] = useState<'roster' | 'history'>('roster');
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   // Admin state
   const [isAdmin, setIsAdmin] = useState(false);
@@ -87,19 +89,22 @@ export default function Home() {
 
   const handleAdminLogin = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Basic hardcoded password check (replace with a more secure method in production)
-    if (adminPassword === 'admin123') { // Replace 'admin123' with a strong default password
+    if (adminPassword === 'admin123') {
       setIsAdmin(true);
-      setAdminPassword(''); // Clear password field
+      setAdminPassword('');
+      setIsLoginOpen(false); // Close popover on successful login
     } else {
       alert('Incorrect password');
     }
   };
+  
+  const handleAdminLogout = () => {
+    setIsAdmin(false);
+  }
 
   const handlePasswordChange = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (newAdminPassword === confirmNewAdminPassword) {
-      // In a real application, you would securely store and update the password
       alert('Password changed successfully (simulated)');
       setNewAdminPassword('');
       setConfirmNewAdminPassword('');
@@ -110,17 +115,48 @@ export default function Home() {
   };
 
   const handleSaveMatchDetails = () => {
-    // Match details are already updated via onChange handlers
     alert('Match details saved!');
   };
 
-  const handleSaveAndExitAdmin = () => {
-    // Match details are already updated via onChange handlers
-    setIsAdmin(false);
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground font-body">
+    <div className="min-h-screen bg-background text-foreground font-body relative">
+       <div className="absolute top-4 right-4 z-10">
+        {isAdmin ? (
+           <Button variant="ghost" size="icon" onClick={handleAdminLogout} className="text-primary hover:text-primary/80">
+             <Unlock className="h-6 w-6" />
+           </Button>
+        ) : (
+          <Popover open={isLoginOpen} onOpenChange={setIsLoginOpen}>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
+                <Lock className="h-6 w-6" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80">
+              <div className="grid gap-4">
+                <div className="space-y-2">
+                  <h4 className="font-medium leading-none">Admin Login</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Enter the password to manage the match.
+                  </p>
+                </div>
+                <form onSubmit={handleAdminLogin} className="grid gap-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="adminPassword">Password</Label>
+                    <Input
+                      id="adminPassword"
+                      type="password"
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                    />
+                  </div>
+                  <Button type="submit">Login</Button>
+                </form>
+              </div>
+            </PopoverContent>
+          </Popover>
+        )}
+      </div>
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
           <h1 className="font-headline text-5xl font-bold text-primary-foreground">
@@ -220,7 +256,6 @@ export default function Home() {
                     </div>
                     <div className="flex gap-2">
                       <Button onClick={handleSaveMatchDetails} className="w-full">Save Match Details</Button>
-                      <Button onClick={handleSaveAndExitAdmin} className="w-full">Save & Exit Admin</Button>
                     </div>
                     <Separator />
                     <h3 className="text-xl font-bold">Change Admin Password</h3>
@@ -250,32 +285,6 @@ export default function Home() {
                 )}
               </CardContent>
             </Card>
-            
-            {!isAdmin && (
-              <Card className="mt-8 shadow-lg">
-                <CardHeader>
-                  <CardTitle className="font-headline flex items-center gap-2 text-2xl">
-                    <Lock className="text-primary" />
-                    Admin Login
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleAdminLogin} className="grid gap-4">
-                    <div className="grid gap-2">
-                      <Label htmlFor="adminPassword">Password</Label>
-                      <Input
-                        id="adminPassword"
-                        type="password"
-                        value={adminPassword}
-                        onChange={(e) => setAdminPassword(e.target.value)}
-                      />
-                    </div>
-                    <Button type="submit">Login</Button>
-                  </form>
-                </CardContent>
-              </Card>
-            )}
-
           </div>
 
           <div className="lg:col-span-2">
@@ -374,7 +383,7 @@ export default function Home() {
                     )}
                   </>
                 ) : (
-                  <div className="overflow-y-auto">
+                   <div className="overflow-y-auto max-h-[400px]">
                     {history.length > 0 ? (
                       <ul className="space-y-3">
                         {history.map((entry, index) => (
@@ -430,3 +439,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
