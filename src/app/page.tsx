@@ -17,7 +17,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Clock, DollarSign, MapPin, UserPlus, UserX, Users, History, Lock, Link as LinkIcon } from 'lucide-react';
+import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Link as LinkIcon } from 'lucide-react';
 
 type Player = {
   id: number;
@@ -153,36 +153,31 @@ export default function Home() {
                         <p className="text-muted-foreground">{matchDetails.time}</p>
                       </div>
                     </li>
-                    <li className="flex items-center gap-3">
-                      <MapPin className="w-6 h-6 text-accent" />
+                    <li className="flex items-start gap-3">
+                      <MapPin className="w-6 h-6 text-accent mt-1" />
                       <div>
                         <p className="font-bold">Ground</p>
                         <p className="text-muted-foreground">{matchDetails.ground}</p>
+                        {matchDetails.groundLink && (
+                           <a
+                            href={matchDetails.groundLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-primary hover:underline flex items-center gap-1"
+                          >
+                            <LinkIcon className="w-4 h-4" />
+                            View on Google Maps
+                          </a>
+                        )}
                       </div>
                     </li>
                     <li className="flex items-center gap-3">
-                      <DollarSign className="w-6 h-6 text-accent" />
+                      <IndianRupee className="w-6 h-6 text-accent" />
                       <div>
                         <p className="font-bold">Fees</p>
                         <p className="text-muted-foreground">{matchDetails.fees}</p>
                       </div>
                     </li>
-                    {matchDetails.groundLink && (
-                      <li className="flex items-start gap-3">
-                        <LinkIcon className="w-6 h-6 text-accent mt-1" />
-                        <div>
-                          <p className="font-bold">Location</p>
-                          <a
-                            href={matchDetails.groundLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-primary hover:underline"
-                          >
-                            View on Google Maps
-                          </a>
-                        </div>
-                      </li>
-                    )}
                   </ul>
                 ) : (
                   <div className="space-y-4">
@@ -349,7 +344,7 @@ export default function Home() {
                     <Separator />
 
                     {players.length > 0 ? (
-                      <ul className="space-y-3 pr-2">
+                      <ul className="space-y-3">
                         {players.map((player, index) => (
                           <li
                             key={player.id}
@@ -379,7 +374,7 @@ export default function Home() {
                     )}
                   </>
                 ) : (
-                  <div className="overflow-y-auto pr-2">
+                  <div className="overflow-y-auto">
                     {history.length > 0 ? (
                       <ul className="space-y-3">
                         {history.map((entry, index) => (
