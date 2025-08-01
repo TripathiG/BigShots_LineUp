@@ -21,6 +21,8 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star, RefreshCw } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
 
 type Player = {
   id: number;
@@ -53,6 +55,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'roster' | 'history'>('roster');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
+  const { toast } = useToast();
+
 
   // Admin state
   const [isAdmin, setIsAdmin] = useState(false);
@@ -105,7 +109,11 @@ export default function Home() {
       setAdminPassword('');
       setIsLoginOpen(false); // Close popover on successful login
     } else {
-      alert('Incorrect password');
+      toast({
+        title: "Login Failed",
+        description: "Incorrect password. Please try again.",
+        variant: "destructive",
+      })
     }
   };
   
@@ -171,7 +179,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
+            <Image src="/logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
             <h1 className="font-headline text-5xl font-bold text-foreground">
               BigShots<span className="text-primary">11</span>
             </h1>
@@ -401,7 +409,7 @@ export default function Home() {
                               <span className="font-bold text-primary">{index + 1}.</span>
                               <p className="text-lg font-medium text-foreground">{player.name}</p>
                             </div>
-                            <Button
+                            {isAdmin && (<Button
                               variant="ghost"
                               size="icon"
                               className="text-muted-foreground hover:text-destructive"
@@ -409,7 +417,7 @@ export default function Home() {
                               aria-label={`Remove ${player.name}`}
                             >
                               <UserX className="h-5 w-5" />
-                            </Button>
+                            </Button>)}
                           </li>
                         ))}
                       </ul>
