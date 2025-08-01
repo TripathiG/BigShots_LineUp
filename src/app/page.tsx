@@ -19,6 +19,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star, RefreshCw } from 'lucide-react';
 
 type Player = {
@@ -170,8 +171,8 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="/team_logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
-            <h1 className="font-headline text-5xl font-bold text-primary-foreground">
+            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
+            <h1 className="font-headline text-5xl font-bold text-foreground">
               BigShots<span className="text-primary">11</span>
             </h1>
           </div>
@@ -182,13 +183,13 @@ export default function Home() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           <div className="lg:col-span-1">
-            <Card className="h-full shadow-lg bg-white text-[hsl(var(--background))]">
+            <Card className="h-full shadow-lg bg-card text-card-foreground">
               <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-2 text-2xl">
                   <MapPin className="text-primary" />
                   Match Details
                 </CardTitle>
-                <CardDescription className="text-muted-foreground/80">
+                <CardDescription>
                   Everything you need to know for this week's game.
                 </CardDescription>
               </CardHeader>
@@ -196,17 +197,17 @@ export default function Home() {
                 {!isAdmin ? (
                   <ul className="space-y-4 text-lg">
                     <li className="flex items-center gap-3">
-                      <Clock className="w-6 h-6 text-accent" />
+                      <Clock className="w-6 h-6 text-primary" />
                       <div>
                         <p className="font-bold">Time</p>
-                        <p className="text-muted-foreground/90">{matchDetails.time}</p>
+                        <p className="text-muted-foreground">{matchDetails.time}</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
-                      <MapPin className="w-6 h-6 text-accent mt-1" />
+                      <MapPin className="w-6 h-6 text-primary mt-1" />
                       <div>
                         <p className="font-bold">Ground</p>
-                        <p className="text-muted-foreground/90">{matchDetails.ground}</p>
+                        <p className="text-muted-foreground">{matchDetails.ground}</p>
                         {matchDetails.groundLink && (
                            <a
                             href={matchDetails.groundLink}
@@ -221,17 +222,17 @@ export default function Home() {
                       </div>
                     </li>
                     <li className="flex items-center gap-3">
-                      <IndianRupee className="w-6 h-6 text-accent" />
+                      <IndianRupee className="w-6 h-6 text-primary" />
                       <div>
                         <p className="font-bold">Fees</p>
-                        <p className="text-muted-foreground/90">{matchDetails.fees} per player</p>
+                        <p className="text-muted-foreground">{matchDetails.fees} per player</p>
                       </div>
                     </li>
                      <li className="flex items-center gap-3">
-                      <Star className="w-6 h-6 text-accent" />
+                      <Star className="w-6 h-6 text-primary" />
                       <div>
                         <p className="font-bold">Captain</p>
-                        <p className="text-muted-foreground/90">{matchDetails.captain}</p>
+                        <p className="text-muted-foreground">{matchDetails.captain}</p>
                       </div>
                     </li>
                   </ul>
@@ -245,7 +246,6 @@ export default function Home() {
                         type="text"
                         value={matchDetails.time}
                         onChange={(e) => setMatchDetails({ ...matchDetails, time: e.target.value })}
-                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="grid gap-2">
@@ -255,7 +255,6 @@ export default function Home() {
                         type="text"
                         value={matchDetails.ground}
                         onChange={(e) => setMatchDetails({ ...matchDetails, ground: e.target.value })}
-                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                      <div className="grid gap-2">
@@ -265,7 +264,6 @@ export default function Home() {
                         type="text"
                         value={matchDetails.groundLink}
                         onChange={(e) => setMatchDetails({ ...matchDetails, groundLink: e.target.value })}
-                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="grid gap-2">
@@ -276,9 +274,9 @@ export default function Home() {
                           type="number"
                           value={matchDetails.fees}
                           onChange={(e) => setMatchDetails({ ...matchDetails, fees: parseInt(e.target.value) || 0 })}
-                          className="w-24 bg-gray-100 border-gray-300"
+                          className="w-24"
                         />
-                        <span className="text-muted-foreground/90">per player</span>
+                        <span className="text-muted-foreground">per player</span>
                       </div>
                     </div>
                     <div className="grid gap-2">
@@ -288,7 +286,6 @@ export default function Home() {
                         type="text"
                         value={matchDetails.captain}
                         onChange={(e) => setMatchDetails({ ...matchDetails, captain: e.target.value })}
-                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -304,7 +301,6 @@ export default function Home() {
                           type="password"
                           value={newAdminPassword}
                           onChange={(e) => setNewAdminPassword(e.target.value)}
-                          className="bg-gray-100 border-gray-300"
                         />
                       </div>
                       <div className="grid gap-2">
@@ -314,7 +310,6 @@ export default function Home() {
                           type="password"
                           value={confirmNewAdminPassword}
                           onChange={(e) => setConfirmNewAdminPassword(e.target.value)}
-                          className="bg-gray-100 border-gray-300"
                         />
                       </div>
                       <Button type="submit">Change Password</Button>
@@ -329,25 +324,19 @@ export default function Home() {
           <div className="lg:col-span-2">
             <Card className="h-full shadow-lg">
               <CardHeader>
-                <div className="flex gap-4 mb-4">
-                  <Button
-                    variant="ghost"
-                    onClick={() => setActiveTab('roster')}
-                    className={`${activeTab === 'roster' ? 'border-b-2 border-primary' : ''}`}
-                  >
-                    <Users className="mr-2 h-5 w-5" />
-                    Player Roster
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    onClick={() => setActiveTab('history')}
-                    className={`${activeTab === 'history' ? 'border-b-2 border-primary' : ''}`}
-                  >
-                    <History className="mr-2 h-5 w-5" />
-                    History
-                  </Button>
-                </div>
-                <CardTitle className="font-headline flex items-center gap-2 text-2xl">
+                <Tabs defaultValue="roster" onValueChange={(value) => setActiveTab(value as 'roster' | 'history')} className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="roster">
+                      <Users className="mr-2 h-5 w-5" />
+                      Player Roster
+                    </TabsTrigger>
+                    <TabsTrigger value="history">
+                      <History className="mr-2 h-5 w-5" />
+                      History
+                    </TabsTrigger>
+                  </TabsList>
+                </Tabs>
+                <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
                   {activeTab === 'roster' ? (
                     <>
                       <Users className="text-primary" />
@@ -383,7 +372,7 @@ export default function Home() {
                           className="text-base"
                         />
                       </div>
-                      <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                      <Button type="submit">
                         <UserPlus className="mr-2 h-5 w-5" />
                         Sign Up
                       </Button>
@@ -406,11 +395,11 @@ export default function Home() {
                         {players.map((player, index) => (
                           <li
                             key={player.id}
-                            className="flex items-center justify-between bg-secondary p-3 rounded-lg shadow"
+                            className="flex items-center justify-between bg-card-foreground/5 p-3 rounded-lg shadow"
                           >
                             <div className="flex items-center gap-3">
                               <span className="font-bold text-primary">{index + 1}.</span>
-                              <p className="text-lg font-medium text-secondary-foreground">{player.name}</p>
+                              <p className="text-lg font-medium text-foreground">{player.name}</p>
                             </div>
                             <Button
                               variant="ghost"
@@ -432,11 +421,11 @@ export default function Home() {
                     )}
                   </>
                 ) : (
-                   <div className="overflow-y-auto max-h-[400px]">
+                   <div>
                     {history.length > 0 ? (
                       <ul className="space-y-3">
                         {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
-                          <li key={index} className="bg-secondary p-3 rounded-lg shadow text-secondary-foreground text-sm">
+                          <li key={index} className="bg-card-foreground/5 p-3 rounded-lg shadow text-foreground text-sm">
                             <p>
                               <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
                               {entry.type === 'add' && ` ${entry.playerName} signed up.`}
@@ -505,3 +494,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
