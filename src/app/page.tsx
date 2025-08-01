@@ -343,40 +343,32 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-2">
-            <Card className="h-full shadow-lg">
-              <CardHeader>
+             <Card className="h-full shadow-lg">
                 <Tabs defaultValue="roster" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="roster">
-                      <Users className="mr-2 h-5 w-5" />
-                      Player Roster
-                    </TabsTrigger>
-                    <TabsTrigger value="history">
-                      <History className="mr-2 h-5 w-5" />
-                      History
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="roster">
-                     <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
-                        <Users className="text-primary" />
-                        Player Roster
-                    </CardTitle>
-                    <CardDescription>
-                      Sign up for the match below. {11 - players.length > 0 ? `${11-players.length} spots left!` : 'Team is full!'}
-                    </CardDescription>
-                  </TabsContent>
-                   <TabsContent value="history">
-                     <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
-                        <History className="text-primary" />
-                        History
-                    </CardTitle>
-                  </TabsContent>
-                </Tabs>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-6">
-                 <Tabs defaultValue="roster" className="w-full">
-                    <TabsContent value="roster">
-                      <>
+                  <CardHeader>
+                      <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="roster">
+                          <Users className="mr-2 h-5 w-5" />
+                          Player Roster
+                        </TabsTrigger>
+                        <TabsTrigger value="history">
+                          <History className="mr-2 h-5 w-5" />
+                          History
+                        </TabsTrigger>
+                      </TabsList>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-6">
+                      <TabsContent value="roster" className="space-y-6">
+                        <div>
+                          <CardTitle className="font-headline flex items-center gap-2 text-2xl">
+                              <Users className="text-primary" />
+                              Player Roster
+                          </CardTitle>
+                          <CardDescription>
+                            Sign up for the match below. {11 - players.length > 0 ? `${11-players.length} spots left!` : 'Team is full!'}
+                          </CardDescription>
+                        </div>
+
                         <form onSubmit={handleSignUp} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2">
                           <div className="w-full">
                             <Label htmlFor="playerName" className="sr-only">Player Name</Label>
@@ -393,18 +385,15 @@ export default function Home() {
                             Sign Up
                           </Button>
                         </form>
-
-                        <Separator className="my-4" />
                         
                         {isAdmin && (
-                          <div className="flex justify-end mb-4">
+                          <div className="flex justify-end">
                             <Button variant="destructive" onClick={() => setIsResetDialogOpen(true)}>
                               <RefreshCw className="mr-2 h-4 w-4" />
                               Reset Roster
                             </Button>
                           </div>
                         )}
-
 
                         {players.length > 0 ? (
                           <ul className="space-y-3">
@@ -435,33 +424,36 @@ export default function Home() {
                             <p>Be the first to join!</p>
                           </div>
                         )}
-                      </>
-                   </TabsContent>
-                   <TabsContent value="history">
-                       <div>
-                        {history.length > 0 ? (
-                          <ul className="space-y-3">
-                            {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
-                              <li key={index} className="bg-card-foreground/5 p-3 rounded-lg shadow text-foreground text-sm">
-                                <p>
-                                  <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
-                                  {entry.type === 'add' && ` ${entry.playerName} signed up.`}
-                                  {entry.type === 'remove' && ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
-                                  {entry.type === 'reset' && ` ${entry.message}`}
-                                </p>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <div className="text-center text-muted-foreground py-10">
-                            <p>No history yet.</p>
-                          </div>
-                        )}
-                      </div>
-                   </TabsContent>
+                      </TabsContent>
+                      <TabsContent value="history">
+                        <div>
+                           <CardTitle className="font-headline flex items-center gap-2 text-2xl pb-2">
+                              <History className="text-primary" />
+                              History
+                          </CardTitle>
+                          {history.length > 0 ? (
+                            <ul className="space-y-3">
+                              {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
+                                <li key={index} className="bg-card-foreground/5 p-3 rounded-lg shadow text-foreground text-sm">
+                                  <p>
+                                    <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
+                                    {entry.type === 'add' && ` ${entry.playerName} signed up.`}
+                                    {entry.type === 'remove' && ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
+                                    {entry.type === 'reset' && ` ${entry.message}`}
+                                  </p>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <div className="text-center text-muted-foreground py-10">
+                              <p>No history yet.</p>
+                            </div>
+                          )}
+                        </div>
+                      </TabsContent>
+                  </CardContent>
                 </Tabs>
-              </CardContent>
-            </Card>
+              </Card>
           </div>
         </div>
 
@@ -514,4 +506,3 @@ export default function Home() {
       </footer>
     </div>
   );
-}
