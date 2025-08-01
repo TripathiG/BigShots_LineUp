@@ -182,13 +182,13 @@ export default function Home() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           <div className="lg:col-span-1">
-            <Card className="h-full shadow-lg">
+            <Card className="h-full shadow-lg bg-white text-[hsl(var(--background))]">
               <CardHeader>
                 <CardTitle className="font-headline flex items-center gap-2 text-2xl">
                   <MapPin className="text-primary" />
                   Match Details
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-muted-foreground/80">
                   Everything you need to know for this week's game.
                 </CardDescription>
               </CardHeader>
@@ -199,14 +199,14 @@ export default function Home() {
                       <Clock className="w-6 h-6 text-accent" />
                       <div>
                         <p className="font-bold">Time</p>
-                        <p className="text-muted-foreground">{matchDetails.time}</p>
+                        <p className="text-muted-foreground/90">{matchDetails.time}</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
                       <MapPin className="w-6 h-6 text-accent mt-1" />
                       <div>
                         <p className="font-bold">Ground</p>
-                        <p className="text-muted-foreground">{matchDetails.ground}</p>
+                        <p className="text-muted-foreground/90">{matchDetails.ground}</p>
                         {matchDetails.groundLink && (
                            <a
                             href={matchDetails.groundLink}
@@ -224,14 +224,14 @@ export default function Home() {
                       <IndianRupee className="w-6 h-6 text-accent" />
                       <div>
                         <p className="font-bold">Fees</p>
-                        <p className="text-muted-foreground">{matchDetails.fees} per player</p>
+                        <p className="text-muted-foreground/90">{matchDetails.fees} per player</p>
                       </div>
                     </li>
                      <li className="flex items-center gap-3">
                       <Star className="w-6 h-6 text-accent" />
                       <div>
                         <p className="font-bold">Captain</p>
-                        <p className="text-muted-foreground">{matchDetails.captain}</p>
+                        <p className="text-muted-foreground/90">{matchDetails.captain}</p>
                       </div>
                     </li>
                   </ul>
@@ -245,6 +245,7 @@ export default function Home() {
                         type="text"
                         value={matchDetails.time}
                         onChange={(e) => setMatchDetails({ ...matchDetails, time: e.target.value })}
+                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="grid gap-2">
@@ -254,6 +255,7 @@ export default function Home() {
                         type="text"
                         value={matchDetails.ground}
                         onChange={(e) => setMatchDetails({ ...matchDetails, ground: e.target.value })}
+                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                      <div className="grid gap-2">
@@ -263,6 +265,7 @@ export default function Home() {
                         type="text"
                         value={matchDetails.groundLink}
                         onChange={(e) => setMatchDetails({ ...matchDetails, groundLink: e.target.value })}
+                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="grid gap-2">
@@ -273,9 +276,9 @@ export default function Home() {
                           type="number"
                           value={matchDetails.fees}
                           onChange={(e) => setMatchDetails({ ...matchDetails, fees: parseInt(e.target.value) || 0 })}
-                          className="w-24"
+                          className="w-24 bg-gray-100 border-gray-300"
                         />
-                        <span className="text-muted-foreground">per player</span>
+                        <span className="text-muted-foreground/90">per player</span>
                       </div>
                     </div>
                     <div className="grid gap-2">
@@ -285,6 +288,7 @@ export default function Home() {
                         type="text"
                         value={matchDetails.captain}
                         onChange={(e) => setMatchDetails({ ...matchDetails, captain: e.target.value })}
+                        className="bg-gray-100 border-gray-300"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -300,6 +304,7 @@ export default function Home() {
                           type="password"
                           value={newAdminPassword}
                           onChange={(e) => setNewAdminPassword(e.target.value)}
+                          className="bg-gray-100 border-gray-300"
                         />
                       </div>
                       <div className="grid gap-2">
@@ -309,6 +314,7 @@ export default function Home() {
                           type="password"
                           value={confirmNewAdminPassword}
                           onChange={(e) => setConfirmNewAdminPassword(e.target.value)}
+                          className="bg-gray-100 border-gray-300"
                         />
                       </div>
                       <Button type="submit">Change Password</Button>
