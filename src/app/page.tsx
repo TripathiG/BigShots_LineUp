@@ -179,7 +179,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="/logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
+            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
             <h1 className="font-headline text-5xl font-bold text-foreground">
               BigShots<span className="text-primary">11</span>
             </h1>
@@ -409,7 +409,7 @@ export default function Home() {
                               <span className="font-bold text-primary">{index + 1}.</span>
                               <p className="text-lg font-medium text-foreground">{player.name}</p>
                             </div>
-                            {isAdmin && (<Button
+                            <Button
                               variant="ghost"
                               size="icon"
                               className="text-muted-foreground hover:text-destructive"
@@ -417,7 +417,7 @@ export default function Home() {
                               aria-label={`Remove ${player.name}`}
                             >
                               <UserX className="h-5 w-5" />
-                            </Button>)}
+                            </Button>
                           </li>
                         ))}
                       </ul>
@@ -502,5 +502,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
