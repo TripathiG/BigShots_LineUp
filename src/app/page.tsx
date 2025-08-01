@@ -19,7 +19,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Clock, IndianRupee, MapPin, UserPlus, UserX, Users, History, Lock, Unlock, Link as LinkIcon, Star, RefreshCw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -179,9 +179,9 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="/logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
+            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
             <h1 className="font-headline text-5xl font-bold text-foreground">
-              BigShots<span className="text-primary">11</span>
+              BigShots<span className="text-destructive">11</span>
             </h1>
           </div>
           <p className="text-muted-foreground mt-2 text-lg">
