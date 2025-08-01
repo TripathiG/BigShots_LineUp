@@ -61,6 +61,7 @@ export default function Home() {
   // Admin state
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminPassword, setAdminPassword] = useState('');
+  const [masterPassword, setMasterPassword] = useState('admin123');
   const [matchDetails, setMatchDetails] = useState({
     time: 'Sunday, 6:00 AM',
     fees: 10,
@@ -104,7 +105,7 @@ export default function Home() {
 
   const handleAdminLogin = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (adminPassword === 'admin123') {
+    if (adminPassword === masterPassword) {
       setIsAdmin(true);
       setAdminPassword('');
       setIsLoginOpen(false); // Close popover on successful login
@@ -123,18 +124,28 @@ export default function Home() {
 
   const handlePasswordChange = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (newAdminPassword === confirmNewAdminPassword) {
-      alert('Password changed successfully (simulated)');
+    if (newAdminPassword.length > 0 && newAdminPassword === confirmNewAdminPassword) {
+      setMasterPassword(newAdminPassword);
       setNewAdminPassword('');
       setConfirmNewAdminPassword('');
-      setPasswordChangeMessage('Password changed successfully!');
-    } else {
+      setPasswordChangeMessage('');
+      toast({
+        title: "Password Changed",
+        description: "Your admin password has been updated successfully.",
+      });
+    } else if (newAdminPassword.length === 0) {
+      setPasswordChangeMessage('Password cannot be empty.');
+    }
+    else {
       setPasswordChangeMessage('Passwords do not match.');
     }
   };
 
   const handleSaveMatchDetails = () => {
-    alert('Match details saved!');
+    toast({
+      title: 'Match Details Saved',
+      description: 'The match details have been updated.',
+    });
   };
 
   return (
@@ -324,7 +335,7 @@ export default function Home() {
                         />
                       </div>
                       <Button type="submit">Change Password</Button>
-                      {passwordChangeMessage && <p className="text-sm text-green-500">{passwordChangeMessage}</p>}
+                      {passwordChangeMessage && <p className="text-sm text-destructive">{passwordChangeMessage}</p>}
                     </form>
                   </div>
                 )}
@@ -506,6 +517,5 @@ export default function Home() {
       </footer>
     </div>
   );
-}
 
     
