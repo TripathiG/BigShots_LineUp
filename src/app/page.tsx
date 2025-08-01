@@ -52,7 +52,6 @@ export default function Home() {
   const [playerToRemove, setPlayerToRemove] = useState<Player | null>(null);
   const [removalReason, setRemovalReason] = useState('');
   const [history, setHistory] = useState<HistoryEntry[]>([]);
-  const [activeTab, setActiveTab] = useState<'roster' | 'history'>('roster');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
   const { toast } = useToast();
@@ -346,7 +345,7 @@ export default function Home() {
           <div className="lg:col-span-2">
             <Card className="h-full shadow-lg">
               <CardHeader>
-                <Tabs defaultValue="roster" onValueChange={(value) => setActiveTab(value as 'roster' | 'history')} className="w-full">
+                <Tabs defaultValue="roster" className="w-full">
                   <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="roster">
                       <Users className="mr-2 h-5 w-5" />
@@ -357,112 +356,110 @@ export default function Home() {
                       History
                     </TabsTrigger>
                   </TabsList>
-                </Tabs>
-                <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
-                  {activeTab === 'roster' ? (
-                    <>
-                      <Users className="text-primary" />
-                      Player Roster
-                    </>
-                  ) : (
-                    <>
-                      <History className="text-primary" />
-                      History
-                    </>
-                  )}
-                </CardTitle>
-                {
-                  activeTab === 'roster' && (
+                  <TabsContent value="roster">
+                     <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
+                        <Users className="text-primary" />
+                        Player Roster
+                    </CardTitle>
                     <CardDescription>
                       Sign up for the match below. {11 - players.length > 0 ? `${11-players.length} spots left!` : 'Team is full!'}
                     </CardDescription>
-                  )
-                }
+                  </TabsContent>
+                   <TabsContent value="history">
+                     <CardTitle className="font-headline flex items-center gap-2 text-2xl pt-4">
+                        <History className="text-primary" />
+                        History
+                    </CardTitle>
+                  </TabsContent>
+                </Tabs>
               </CardHeader>
               <CardContent className="flex flex-col gap-6">
-                {activeTab === 'roster' ? (
-                  <>
-                    <form onSubmit={handleSignUp} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2">
-                      <div className="w-full">
-                        <Label htmlFor="playerName" className="sr-only">Player Name</Label>
-                        <Input
-                          id="playerName"
-                          type="text"
-                          placeholder="Enter your name to sign up"
-                          value={newPlayerName}
-                          onChange={(e) => setNewPlayerName(e.target.value)}
-                        />
-                      </div>
-                      <Button type="submit" className="w-full sm:w-auto">
-                        <UserPlus className="mr-2 h-5 w-5" />
-                        Sign Up
-                      </Button>
-                    </form>
+                 <Tabs defaultValue="roster" className="w-full">
+                    <TabsContent value="roster">
+                      <>
+                        <form onSubmit={handleSignUp} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2">
+                          <div className="w-full">
+                            <Label htmlFor="playerName" className="sr-only">Player Name</Label>
+                            <Input
+                              id="playerName"
+                              type="text"
+                              placeholder="Enter your name to sign up"
+                              value={newPlayerName}
+                              onChange={(e) => setNewPlayerName(e.target.value)}
+                            />
+                          </div>
+                          <Button type="submit" className="w-full sm:w-auto">
+                            <UserPlus className="mr-2 h-5 w-5" />
+                            Sign Up
+                          </Button>
+                        </form>
 
-                    <Separator />
-                    
-                    {isAdmin && (
-                      <div className="flex justify-end">
-                        <Button variant="destructive" onClick={() => setIsResetDialogOpen(true)}>
-                          <RefreshCw className="mr-2 h-4 w-4" />
-                          Reset Roster
-                        </Button>
-                      </div>
-                    )}
-
-
-                    {players.length > 0 ? (
-                      <ul className="space-y-3">
-                        {players.map((player, index) => (
-                          <li
-                            key={player.id}
-                            className="flex items-center justify-between bg-card-foreground/5 p-3 rounded-lg shadow"
-                          >
-                            <div className="flex items-center gap-3">
-                              <span className="font-bold text-primary">{index + 1}.</span>
-                              <p className="text-lg font-medium text-foreground">{player.name}</p>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="text-muted-foreground hover:text-destructive"
-                              onClick={() => setPlayerToRemove(player)}
-                              aria-label={`Remove ${player.name}`}
-                            >
-                              <UserX className="h-5 w-5" />
+                        <Separator className="my-4" />
+                        
+                        {isAdmin && (
+                          <div className="flex justify-end mb-4">
+                            <Button variant="destructive" onClick={() => setIsResetDialogOpen(true)}>
+                              <RefreshCw className="mr-2 h-4 w-4" />
+                              Reset Roster
                             </Button>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div className="text-center text-muted-foreground py-10">
-                        <p>No players have signed up yet.</p>
-                        <p>Be the first to join!</p>
+                          </div>
+                        )}
+
+
+                        {players.length > 0 ? (
+                          <ul className="space-y-3">
+                            {players.map((player, index) => (
+                              <li
+                                key={player.id}
+                                className="flex items-center justify-between bg-card-foreground/5 p-3 rounded-lg shadow"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <span className="font-bold text-primary">{index + 1}.</span>
+                                  <p className="text-lg font-medium text-foreground">{player.name}</p>
+                                </div>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="text-muted-foreground hover:text-destructive"
+                                  onClick={() => setPlayerToRemove(player)}
+                                  aria-label={`Remove ${player.name}`}
+                                >
+                                  <UserX className="h-5 w-5" />
+                                </Button>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="text-center text-muted-foreground py-10">
+                            <p>No players have signed up yet.</p>
+                            <p>Be the first to join!</p>
+                          </div>
+                        )}
+                      </>
+                   </TabsContent>
+                   <TabsContent value="history">
+                       <div>
+                        {history.length > 0 ? (
+                          <ul className="space-y-3">
+                            {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
+                              <li key={index} className="bg-card-foreground/5 p-3 rounded-lg shadow text-foreground text-sm">
+                                <p>
+                                  <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
+                                  {entry.type === 'add' && ` ${entry.playerName} signed up.`}
+                                  {entry.type === 'remove' && ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
+                                  {entry.type === 'reset' && ` ${entry.message}`}
+                                </p>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="text-center text-muted-foreground py-10">
+                            <p>No history yet.</p>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </>
-                ) : (
-                   <div>
-                    {history.length > 0 ? (
-                      <ul className="space-y-3">
-                        {history.sort((a,b) => b.timestamp - a.timestamp).map((entry, index) => (
-                          <li key={index} className="bg-card-foreground/5 p-3 rounded-lg shadow text-foreground text-sm">
-                            <p>
-                              <span className="font-bold">{formatTimestamp(entry.timestamp)}:</span>
-                              {entry.type === 'add' && ` ${entry.playerName} signed up.`}
-                              {entry.type === 'remove' && ` ${entry.playerName} removed their name.${entry.reason ? ` Reason: ${entry.reason}` : ''}`}
-                              {entry.type === 'reset' && ` ${entry.message}`}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div className="text-center text-muted-foreground py-10">
-                        <p>No history yet.</p>
-                      </div>
-                    )}
-                  </div>
-                )}
+                   </TabsContent>
+                </Tabs>
               </CardContent>
             </Card>
           </div>
