@@ -179,7 +179,7 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
+            <Image src="/logo.jpg" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
             <h1 className="font-headline text-5xl font-bold text-foreground">
               BigShots<span className="text-primary">11</span>
             </h1>
@@ -499,6 +499,9 @@ export default function Home() {
         </AlertDialog>
 
       </main>
+      <footer className="fixed bottom-4 right-4 text-sm text-muted-foreground/50">
+        Created by Shivam Tripathi
+      </footer>
     </div>
   );
 }
