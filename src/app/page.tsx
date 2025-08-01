@@ -179,12 +179,12 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
            <div className="flex justify-center items-center gap-4">
-            <Image src="https://placehold.co/128x128.png" alt="BigShots11 Logo" width={128} height={128} data-ai-hint="cricket bat ball" />
-            <h1 className="font-headline text-5xl font-bold text-foreground">
+            <Image src="/logo.jpg" alt="BigShots11 Logo" width={80} height={80} className="w-16 h-16 sm:w-20 sm:h-20" data-ai-hint="cricket bat ball" />
+            <h1 className="font-headline text-4xl sm:text-5xl font-bold text-foreground">
               BigShots<span className="text-destructive">11</span>
             </h1>
           </div>
-          <p className="text-muted-foreground mt-2 text-lg">
+          <p className="text-muted-foreground mt-2 text-md sm:text-lg">
             Weekly Match Sign-up & Details
           </p>
         </header>
@@ -203,7 +203,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 {!isAdmin ? (
-                  <ul className="space-y-4 text-lg">
+                  <ul className="space-y-4 text-md sm:text-lg">
                     <li className="flex items-center gap-3">
                       <Clock className="w-6 h-6 text-primary" />
                       <div>
@@ -233,7 +233,10 @@ export default function Home() {
                       <IndianRupee className="w-6 h-6 text-primary" />
                       <div>
                         <p className="font-bold">Fees</p>
-                        <p className="text-muted-foreground">{matchDetails.fees} per player</p>
+                        <p className="text-muted-foreground">
+                          <IndianRupee className="inline-block h-4 w-4 mr-1" />
+                          {matchDetails.fees} per player
+                        </p>
                       </div>
                     </li>
                      <li className="flex items-center gap-3">
@@ -368,7 +371,7 @@ export default function Home() {
               <CardContent className="flex flex-col gap-6">
                 {activeTab === 'roster' ? (
                   <>
-                    <form onSubmit={handleSignUp} className="flex items-end gap-2">
+                    <form onSubmit={handleSignUp} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2">
                       <div className="w-full">
                         <Label htmlFor="playerName" className="sr-only">Player Name</Label>
                         <Input
@@ -377,10 +380,9 @@ export default function Home() {
                           placeholder="Enter your name to sign up"
                           value={newPlayerName}
                           onChange={(e) => setNewPlayerName(e.target.value)}
-                          className="text-base"
                         />
                       </div>
-                      <Button type="submit">
+                      <Button type="submit" className="w-full sm:w-auto">
                         <UserPlus className="mr-2 h-5 w-5" />
                         Sign Up
                       </Button>
@@ -505,3 +507,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
